@@ -1,3 +1,35 @@
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("fonts/linux-libertine/regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("fonts/linux-libertine/semibold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("fonts/linux-libertine/bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("fonts/linux-libertine/semibold-italic.otf") format("opentype");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
   --ink: #26262e;
   --muted: #565660;
@@ -19,7 +51,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: #fff;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Linux Libertine", Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   font-size: 1rem;
   line-height: 1.62;
 }
@@ -105,7 +137,6 @@ a:hover {
 
 .wordmark {
   color: var(--accent);
-  font-family: Baskerville, Georgia, serif;
   font-size: 1.65rem;
   font-style: italic;
   font-weight: 600;
@@ -254,7 +285,6 @@ a:hover {
 .page-section h2 {
   margin-bottom: 1.15rem;
   color: var(--accent);
-  font-family: "Avenir Next", system-ui, sans-serif;
   font-size: clamp(1.5rem, 2.6vw, 1.95rem);
   font-weight: 780;
   line-height: 1.18;
