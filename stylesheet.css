@@ -1,11 +1,11 @@
 :root {
   --ink: #26262e;
   --muted: #565660;
-  --accent: #4c4b86;
-  --accent-strong: #393864;
-  --accent-wash: #eeedf8;
-  --line: #dedee9;
-  --surface: #f8f8fc;
+  --accent: #4f5387;
+  --accent-strong: #363b65;
+  --accent-wash: #f0f0f8;
+  --line: #e5e6ee;
+  --surface: #f7f7fb;
   --page-width: 116rem;
   --page-gutter: clamp(1.25rem, 4.4vw, 5rem);
   --header-height: 4.25rem;
@@ -83,7 +83,8 @@ a:hover {
   z-index: 2;
   top: 0;
   border-bottom: 1px solid var(--line);
-  background: #fafafcfa;
+  background: rgb(249 249 252 / 96%);
+  box-shadow: 0 3px 18px rgb(35 35 56 / 4%);
 }
 
 .header-inner,
@@ -99,13 +100,16 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
+  padding-inline: max(1.25rem, calc(var(--page-gutter) - 1.5rem));
 }
 
 .wordmark {
   color: var(--accent);
-  font-size: 1.35rem;
-  font-weight: 780;
-  letter-spacing: -0.04em;
+  font-family: Baskerville, Georgia, serif;
+  font-size: 1.65rem;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -146,8 +150,9 @@ a:hover {
   display: block;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  border-radius: 1.125rem;
+  border-radius: 1rem;
   background: var(--surface);
+  box-shadow: 0 0.5rem 1.75rem rgb(45 46 70 / 9%);
 }
 
 .profile-portrait img {
@@ -180,49 +185,42 @@ a:hover {
   font-size: 0.91rem;
 }
 
-.affiliations {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem 1rem;
-  margin-top: 1.35rem;
-}
-
-.affiliations img {
-  display: block;
-  width: auto;
-  height: 1.05rem;
-  max-width: 5.5rem;
-  object-fit: contain;
-}
-
 .profile-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 1rem;
-  margin: 1.4rem 0 0;
+  gap: 0.25rem clamp(0.25rem, 1vw, 0.8rem);
+  margin: 1.25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .profile-links a {
-  display: inline-block;
-  padding-block: 0.15rem;
-  font-size: 0.84rem;
-  font-weight: 650;
-  text-decoration: none;
+  display: grid;
+  width: 2.625rem;
+  height: 2.625rem;
+  place-items: center;
+  border-radius: 0.65rem;
 }
 
 .profile-links a:hover {
-  text-decoration: underline;
+  background: var(--accent-wash);
+}
+
+.profile-links img {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
 }
 
 .about {
-  max-width: 86ch;
   font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.75;
+}
+
+.about p:not(.research-focus) {
+  max-width: 88ch;
 }
 
 .about p + p {
@@ -232,6 +230,15 @@ a:hover {
 .about strong {
   color: var(--accent-strong);
   font-weight: 700;
+}
+
+.about .research-focus {
+  margin-top: clamp(1.5rem, 2.25vw, 2rem);
+  padding: clamp(0.85rem, 1.6vw, 1.35rem) clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-left: 3px solid #a4a8cc;
+  border-radius: 0.7rem;
+  background: var(--surface);
 }
 
 .about a,
@@ -247,23 +254,24 @@ a:hover {
 .page-section h2 {
   margin-bottom: 1.15rem;
   color: var(--accent);
-  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-family: "Avenir Next", system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
   font-weight: 780;
   line-height: 1.18;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.018em;
 }
 
 .publication {
   display: grid;
-  grid-template-columns: minmax(9rem, 29.5%) minmax(0, 1fr);
+  grid-template-columns: clamp(9rem, 29.5%, 18.5rem) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.2rem, 2.4vw, 2.5rem);
-  padding-block: clamp(1.15rem, 1.8vw, 1.8rem);
-  border-top: 1px solid var(--line);
+  padding-block: clamp(1rem, 1.4vw, 1.45rem);
+  border-top: 1px dashed var(--line);
 }
 
 .publication:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px dashed var(--line);
 }
 
 .paper-visual {
@@ -272,7 +280,7 @@ a:hover {
   aspect-ratio: 3 / 2;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: #fafafc;
+  background: #fcfcfe;
 }
 
 .paper-visual img,
@@ -296,8 +304,8 @@ a:hover {
   margin-bottom: 0.6rem;
   padding: 0.14rem 0.66rem;
   border-radius: 100vmax;
-  color: var(--accent-strong);
-  background: var(--accent-wash);
+  color: #fff;
+  background: #616498;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -469,7 +477,6 @@ a:hover {
     margin-top: 0;
   }
 
-  .affiliations,
   .profile-links {
     justify-content: flex-start;
   }
@@ -493,6 +500,15 @@ a:hover {
 
   .site-nav a {
     font-size: 0.86rem;
+  }
+
+  .profile {
+    grid-template-columns: clamp(5rem, 24vw, 8rem) minmax(0, 1fr);
+  }
+
+  .profile-links {
+    gap: 0.25rem;
+    margin-top: 0.7rem;
   }
 
   .publication {
