@@ -145,6 +145,11 @@ chname {
   position: relative;
 }
 
+.research-preview {
+  display: block;
+  object-fit: contain;
+}
+
 .two {
   width: 160px;
   height: 160px;
